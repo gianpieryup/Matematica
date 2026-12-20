@@ -20,6 +20,12 @@ Los archivos `.tex` son código fuente de LaTeX y no se pueden abrir directament
 - **Previsualización en el editor**: extensiones como *LaTeX Workshop* (VS Code) o *LaTeX Utilities* permiten ver el PDF compilado en vivo.
 - **Leer el código**: los `.tex` son texto plano; puedes abrirlos en cualquier editor para revisar el contenido.
 
+## Notación
+
+$$\{ f \in \mathbb{R}_4[X] \}$$
+
+Polinomios de coeficientes reales hasta grado 4.
+
 ## Archivos sueltos
 
 - `Abbott - Understanding Analysis.pdf` — Libro de análisis real
