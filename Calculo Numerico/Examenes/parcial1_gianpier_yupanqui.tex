@@ -1,0 +1,309 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=20mm]{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+
+\definecolor{primary}{RGB}{24,74,122}
+\definecolor{corrred}{RGB}{175,30,30}
+\definecolor{checkgreen}{RGB}{32,120,60}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  urlcolor=primary,
+  pdftitle={Elementos de Cálculo Numérico - 1er Parcial - Gianpier Yupanqui}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Elementos de Cálculo Numérico — 1.\textsuperscript{er} Parcial}
+\rhead{\small Gianpier Yupanqui (LU: 819/18)}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\ok}{\textcolor{checkgreen}{\,\checkmark}}
+\newcommand{\nota}[1]{%
+  \vspace{4pt}\noindent\colorbox{corrred!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{2pt}\small\textbf{\color{corrred}Corrección docente:}\hspace{0.4em}#1\vspace{2pt}%
+    }%
+  }\vspace{4pt}%
+}
+\newcommand{\fl}{\operatorname{fl}}
+\newcommand{\cond}{\operatorname{cond}}
+
+\begin{document}
+
+% Encabezado principal
+\begin{center}
+  {\Large\bfseries\color{primary} Elementos de Cálculo Numérico}\\[4pt]
+  {\large 1.\textsuperscript{er} Parcial --- Transcripción fiel de resolución y corrección}\\[6pt]
+  \begin{tabular}{ccc}
+    \textbf{Alumno:} Gianpier Yupanqui & \quad\textbar\quad & \textbf{LU:} 819/18
+  \end{tabular}
+\end{center}
+\vspace{4pt}
+\hrule
+\vspace{10pt}
+
+% ============================================================
+\section*{Ejercicio 1}
+
+\subsection*{a) Verificar que $A$ es definida positiva}
+Para que $A$ sea definida positiva, todos los menores principales deben ser estrictamente positivos:
+\begin{itemize}
+  \item $\det(4) = 4 > 0 \ok$
+  \item $\det\begin{pmatrix} 4 & 0 \\ 0 & 1 \end{pmatrix} = 4 - 0 = 4 > 0 \ok$
+  \item $\det\begin{pmatrix} 4 & 0 & 2.5 \\ 0 & 1 & 0 \\ 2.5 & 0 & 10.7 \end{pmatrix} = 42.8 - 6.25 = 36.55 > 0 \ok$
+\end{itemize}
+
+\subsection*{b) Factorización de Cholesky en aritmética de punto flotante}
+Se plantea $A = L \cdot L^t$:
+\[
+  A = \begin{pmatrix} 4 & 0 & 2.5 \\ 0 & 1 & 0 \\ 2.5 & 0 & 10.7 \end{pmatrix}
+  = \underbrace{\begin{pmatrix} \ell_{11} & 0 & 0 \\ \ell_{21} & \ell_{22} & 0 \\ \ell_{31} & \ell_{32} & \ell_{33} \end{pmatrix}}_{L}
+  \cdot
+  \underbrace{\begin{pmatrix} \ell_{11} & \ell_{21} & \ell_{31} \\ 0 & \ell_{22} & \ell_{32} \\ 0 & 0 & \ell_{33} \end{pmatrix}}_{L^t}
+\]
+
+Calculando cada componente:
+\begin{align*}
+  \ell_{11}^2 = 4 &\implies \ell_{11} = \fl(\sqrt{4}) = \fl(2) = \boxed{2} \ok \\
+  \ell_{11}\ell_{21} = 0 &\implies \ell_{21} = \fl(0/2) = \fl(0) = \boxed{0} \ok \\
+  \ell_{11}\ell_{31} = 2.5 &\implies \ell_{31} = \fl(2.5/2) = \fl(1.25) = \boxed{1.3} \ok \\
+  \ell_{21}^2 + \ell_{22}^2 = 1 &\implies \ell_{22} = \fl\!\left(\sqrt{1 - 0^2}\right) = \fl(\sqrt{1}) = \fl(1) = \boxed{1} \ok \\
+  \ell_{21}\ell_{31} + \ell_{22}\ell_{32} = 0 &\implies \ell_{32} = \fl\!\left(\frac{0 - 0\cdot 1.3}{1}\right) = \fl(0) = \boxed{0} \ok \\
+  \ell_{31}^2 + \ell_{32}^2 + \ell_{33}^2 = 10.7 &\implies \ell_{33} = \fl\!\left(\sqrt{\fl(10.7) - \fl((1.3)^2) - \fl(0^2)}\right) \\
+  &\phantom{\implies\ } = \fl\!\left(\sqrt{11 - \fl(1.69) - 0}\right) = \fl(\sqrt{11 - 1.7}) \\
+  &\phantom{\implies\ } = \fl(\sqrt{9.3}) = \fl(3.0495) = \boxed{3} \ok
+\end{align*}
+
+\textbf{¿Vale la igualdad $A = L \cdot L^t$?}
+\[
+  L \cdot L^t =
+  \begin{pmatrix} 2 & 0 & 0 \\ 0 & 1 & 0 \\ 1.3 & 0 & 3 \end{pmatrix}
+  \begin{pmatrix} 2 & 0 & 1.3 \\ 0 & 1 & 0 \\ 0 & 0 & 3 \end{pmatrix}
+  = \begin{pmatrix} 4 & 0 & 2.6 \\ 0 & 1 & 0 \\ 2.6 & 0 & 10.69 \end{pmatrix}
+\]
+Pero:
+\[
+  A = \begin{pmatrix} 4 & 0 & 2.5 \\ 0 & 1 & 0 \\ 2.5 & 0 & 10.7 \end{pmatrix}
+  \neq \begin{pmatrix} 4 & 0 & 2.6 \\ 0 & 1 & 0 \\ 2.6 & 0 & 10.69 \end{pmatrix}
+\]
+$\therefore$ No se cumple la igualdad. \ok
+
+% ============================================================
+\section*{Ejercicio 2}
+
+\subsection*{a) Método de Taylor de orden 2}
+Primero hallamos $y''$:
+\[
+  y''(t) = e^{\sin(y)}\cos(y)\cdot y' = e^{\sin(y)}\cos(y)\cdot e^{\sin(y)}
+  \implies \boxed{y''(t) = e^{2\sin(y)}\cos(y)} \ok
+\]
+La función de incremento es:
+\[
+  \Phi(t,y,h) = y' + \frac{h}{2}y'' = e^{\sin(y)} + \frac{h}{2}e^{2\sin(y)}\cos(y) \ok
+\]
+La iteración de Taylor de orden 2 queda:
+\[
+  \begin{cases}
+    y_{j+1} = y_j + h\,\Phi(t_j,y_j,h), \\
+    y(t_0) = y_0,
+  \end{cases}
+  \quad\text{es decir,}\quad
+  \begin{cases}
+    y_{j+1} = y_j + h\!\left(e^{\sin(y)} + \dfrac{h}{2}e^{2\sin(y)}\cos(y)\right), \\[6pt]
+    y(t_0) = y(0) = 1.
+  \end{cases} \ok
+\]
+
+\subsection*{b) Error de truncamiento local}
+El error de truncamiento local es $T_j = \dfrac{h^2}{6}\,y'''(\varepsilon)$ \ok. Hallemos $y'''$ primero:
+\begin{align*}
+  y'''(t) &= e^{2\sin(y)}\cdot 2\cos(y)\cdot y'\cdot \cos(y) + e^{2\sin(y)}\cdot (-\sin(y))\cdot y' \\
+          &= e^{2\sin(y)}\cdot 2\cos^2(y)\,y' - e^{2\sin(y)}\sin(y)\,y' \\
+          &= e^{2\sin(y)}\,y'\left(2\cos^2(y) - \sin(y)\right)
+\end{align*}
+\[
+  \boxed{y''' = e^{3\sin(y)}\left(2\cos^2(y) - \sin(y)\right)} \ok
+\]
+Luego:
+\[
+  T_j = \frac{h^2}{6}\,y'''(\varepsilon)
+      = \frac{h^2}{6}\left[e^{3\sin(y(\varepsilon))}\left(2\cos^2(y(\varepsilon)) - \sin(y(\varepsilon))\right)\right] \ok
+\]
+
+\subsection*{c) Cota del error y condición sobre $h$}
+Primero acotamos $y'''$ (como $e^x$ es creciente):
+\[
+  |y'''(t)| = \bigl|e^{3\sin(y(t))}\bigr|\cdot\bigl|2\cos^2(y(t)) - \sin(y(t))\bigr|
+  \le e^{3\cdot 1}\left(2\underbrace{|\cos^2(y(t))|}_{\le 1} + \underbrace{|\sin(y(t))|}_{\le 1}\right)
+  \le e^3(2+1) \boxed{< 61} \ok
+\]
+Luego, con $T_{\max} = \max|T_j|$:
+\[
+  |T_j| \le \frac{h^2}{6}\cdot 61 \implies T_{\max} \le \frac{61}{6}h^2 < 11h^2 \ok
+\]
+
+Hallemos la constante de Lipschitz $K$ de $\Phi(t,y,h) - \Phi(t,\tilde{y},h)$ \ok:
+\begin{align*}
+  \bigl|\Phi(t,y,h) - \Phi(t,\tilde{y},h)\bigr|
+  &= \left|e^{\sin(y)} + \frac{h}{2}e^{2\sin(y)}\cos(y) - \left(e^{\sin(\tilde{y})} + \frac{h}{2}e^{2\sin(\tilde{y})}\cos(\tilde{y})\right)\right| \\
+  &= \left|e^{\sin(y)} - e^{\sin(\tilde{y})} + \frac{h}{2}\left(e^{2\sin(y)}\cos(y) - e^{2\sin(\tilde{y})}\cos(\tilde{y})\right)\right| \\
+  &\le \underbrace{\bigl|e^{\sin(y)} - e^{\sin(\tilde{y})}\bigr|}_{(1)}
+     + \left|\frac{h}{2}\right|\cdot\underbrace{\bigl|e^{2\sin(y)}\cos(y) - e^{2\sin(\tilde{y})}\cos(\tilde{y})\bigr|}_{(2)}
+  \quad\text{(desig. triangular)} \ok
+\end{align*}
+\begin{enumerate}
+  \item Por el Teorema del Valor Medio:
+  \[
+    \bigl|e^{\sin(y)} - e^{\sin(\tilde{y})}\bigr|
+    = \bigl|\underbrace{e^{2\sin(\varepsilon)}}_{\le e^2}\cdot\underbrace{\cos(\varepsilon)}_{\le 1}\bigr|\cdot |y - \tilde{y}|
+    \le e^2 |y - \tilde{y}| \le 8\,|y - \tilde{y}| \ok
+  \]
+  \item Por el Teorema del Valor Medio y lo anterior:
+  \[
+    \bigl|e^{2\sin(y)}\cos(y) - e^{2\sin(\tilde{y})}\cos(\tilde{y})\bigr|
+    = \underbrace{|y'''(\varepsilon)|}_{\text{por lo anterior}}\cdot |y - \tilde{y}|
+    \le 61\,|y - \tilde{y}| \ok
+  \]
+\end{enumerate}
+Juntando ambos términos (con $h < 1$ \ok):
+\[
+  \bigl|\Phi(t,y,h) - \Phi(t,\tilde{y},h)\bigr|
+  \le 8\,|y - \tilde{y}| + \frac{|h|}{2}\cdot 61\,|y - \tilde{y}|
+  \le \underbrace{\left(8 + \frac{61}{2}\right)}_{K = 38.5}|y - \tilde{y}|
+  \implies \boxed{K = 38.5} \ok
+\]
+
+Por el teorema de convergencia global:
+\[
+  |y(1) - y_N| \le \frac{T_{\max}}{K}\left(e^{K(T-t_0)} - 1\right) \ok
+  \le \frac{11\,h^2}{38.5}\left(e^{38.5(1-0)} - 1\right) < 10^{-2}
+\]
+\[
+  h^2 < \frac{10^{-2}\cdot 38.5}{11\left(e^{38.5}-1\right)} = 6.66\times 10^{-19}
+  \implies h < 8.163\times 10^{-10} \ok
+\]
+Tomando un $h$ que cumpla esta condición bastará.
+
+% ============================================================
+\section*{Ejercicio 3}
+
+\subsection*{a) Esquema en diferencias finitas}
+Se propone la fórmula habitual para la segunda derivada:
+\[
+  \frac{u(x_{j+h}) - 2u(x_j) + u(x_{j-h})}{h^2} = x_j^2 \quad\text{con } u_0 = u_N = 1 \ok
+\]
+
+\subsection*{b) Error de truncamiento local (E.T.L.)}
+Desarrollando por Taylor:
+\begin{align*}
+  u(x_{j+1}) &= u(x_j) + h u'(x_j) + \frac{h^2}{2}u''(x_j) + \frac{h^3}{6}u'''(x_j) + \frac{h^4}{24}u^{(iv)}(x_j) + O(h^5) \\
+  u(x_{j-1}) &= u(x_j) - h u'(x_j) + \frac{h^2}{2}u''(x_j) - \frac{h^3}{6}u'''(x_j) + \frac{h^4}{24}u^{(iv)}(x_j) + O(h^5)
+\end{align*}
+Sumando ambas expresiones:
+\[
+  u(x_{j+1}) + u(x_{j-1}) - 2u(x_j) = h^2 u''(x_j) + \frac{h^4}{12}u^{(iv)}(x_j) + O(h^5) \ok
+\]
+Reemplazando en a):
+\[
+  \frac{h^2 u''(x_j) + \frac{h^4}{12}u^{(iv)}(x_j) + O(h^5)}{h^2} = x_j^2 + T_j \ok
+\]
+Simplificando y usando la ecuación original $u''(x_j) = x_j^2$:
+\[
+  \frac{h^2}{12}u^{(iv)}(x_j) + O(h^3) = T_j \ok \implies T_j = O(h^2) \ok
+\]
+
+\subsection*{c) Forma matricial $A\cdot u = b$}
+Con $\boxed{u_0 = 1}$ y $\boxed{u_N = u(x_N) = u(1) = 1}$ \ok, la discretización es:
+\[
+  \frac{1}{h^2}u_{j-1} - \frac{2}{h^2}u_j + \frac{1}{h^2}u_{j+1} = x_j^2
+\]
+\begin{itemize}
+  \item $j = 1 \implies -\dfrac{2}{h^2}u_1 + \dfrac{1}{h^2}u_2 = x_1^2 - \dfrac{1}{h^2}u_0 = x_1^2 - 1/h^2$ \ok
+  \item $j = 2,\dots,N-2 \implies \dfrac{1}{h^2}u_{j-1} - \dfrac{2}{h^2}u_j + \dfrac{1}{h^2}u_{j+1} = x_j^2$ \ok
+  \item $j = N-1 \implies \dfrac{1}{h^2}u_{N-2} - \dfrac{2}{h^2}u_{N-1} = x_{N-1}^2 - \dfrac{1}{h^2}u_N = x_{N-1}^2 - 1/h^2$ \ok
+\end{itemize}
+
+Matricialmente:
+\[
+  \underbrace{\begin{pmatrix}
+    -2/h^2 & 1/h^2 & 0 & \cdots & 0 & 0 \\
+    1/h^2 & -2/h^2 & 1/h^2 & & & 0 \\
+    0 & 1/h^2 & \ddots & \ddots & & \vdots \\
+    \vdots & & \ddots & \ddots & \ddots & 0 \\
+    0 & & & 1/h^2 & -2/h^2 & 1/h^2 \\
+    0 & 0 & \cdots & 0 & 1/h^2 & -2/h^2
+  \end{pmatrix}}_{A}
+  \underbrace{\begin{pmatrix}
+    u_1 \\ u_2 \\ \vdots \\ \vdots \\ u_{N-2} \\ u_{N-1}
+  \end{pmatrix}}_{u}
+  =
+  \underbrace{\begin{pmatrix}
+    x_1^2 - 1/h^2 \\ x_2^2 \\ \vdots \\ \vdots \\ x_{N-2}^2 \\ x_{N-1}^2 - 1/h^2
+  \end{pmatrix}}_{b}
+\]
+con $\dim(A) = (N-1)\times(N-1)$ y $\dim(u) = \dim(b) = (N-1)\times 1$ \ok.
+
+% ============================================================
+\section*{Ejercicio 4}
+
+\subsection*{a) Condicionamiento en norma 1}
+Primero hallamos $\|A_n\|_1$, con $n \ge 2$:
+\[
+  \|A_n\|_1 = \max\left\{\frac{1}{n}+1,\;\frac{1}{n},\;n^2+\frac{1}{n}\right\} = n^2 + \frac{1}{n} \ok
+\]
+Sea la matriz singular $B$, igual a $A_n$ excepto en la última fila (que se reemplaza por la penúltima fila de $A_n$) \ok:
+\[
+  B = \begin{pmatrix}
+    1/n & 0 & \cdots & 0 & n^2 \\
+    0 & 1/n & 0 & \cdots & 0 \\
+    \vdots & & \ddots & & \vdots \\
+    0 & 0 & \cdots & 1/n & 0 \\
+    0 & 0 & \cdots & 1/n & 0
+  \end{pmatrix}
+\]
+Como $B$ es singular, se cumple:
+\[
+  \cond_1(A_n) \ge \frac{\|A_n\|_1}{\|A_n - B\|_1} \ok
+\]
+Hallemos $\|A_n - B\|_1$:
+\[
+  A_n - B = \begin{pmatrix}
+    0 & \cdots & \cdots & 0 & 0 \\
+    \vdots & & & \vdots & \vdots \\
+    0 & \cdots & \cdots & 0 & 0 \\
+    1 & 0 & \cdots & -1/n & 1/n
+  \end{pmatrix}
+  \implies \|A_n - B\|_1 = \max\left\{1,\;|1/n|\right\} = 1 \ok
+\]
+Por lo tanto:
+\[
+  \cond_1(A_n) \ge \frac{n^2 + 1/n}{1} = n^2 + \frac{1}{n} > n^2 \ok
+  \implies \boxed{\cond_1(A_n) > n^2} \implies \cond_1(A_n) \xrightarrow[n\to+\infty]{} +\infty \ok
+\]
+
+\subsection*{b) Condicionamiento en norma 2}
+Por equivalencia de normas matriciales en $\mathbb{R}^{n\times n}$, existe una constante $c > 0$ tal que $\|M\|_2 \ge c\,\|M\|_1$ para toda matriz $M$. Entonces:
+\[
+  \cond_2(A_n) = \|A_n\|_2\,\|A_n^{-1}\|_2 \ge c\,\|A_n\|_1\cdot c\,\|A_n^{-1}\|_1 = c^2\,\cond_1(A_n)
+\]
+Por lo anterior:
+\[
+  \cond_2(A_n) \ge c^2\,\cond_1(A_n) > c^2 n^2
+\]
+\nota{Ojo que $c$ puede depender de $n$; hay que chequear que $c^2 n^2 \xrightarrow[n\to+\infty]{} +\infty$.}
+\[
+  \therefore\ \cond_2(A_n) \xrightarrow[n\to+\infty]{} +\infty.
+\]
+
+\end{document}
