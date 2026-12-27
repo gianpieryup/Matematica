@@ -1,0 +1,183 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=20mm]{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+
+\definecolor{primary}{RGB}{24,74,122}
+\definecolor{accent}{RGB}{180,55,95}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  urlcolor=primary,
+  pdftitle={Cálculo Avanzado - Entrega II - Gianpier Yupanqui}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Cálculo Avanzado — Segunda Entrega}
+\rhead{\small Gianpier Yupanqui (LU: 819/18)}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries\color{primary} Cálculo Avanzado}\\[4pt]
+  {\large Segunda entrega --- Transcripción en LaTeX}\\[6pt]
+  \begin{tabular}{ccc}
+    \textbf{Alumno:} Gianpier Yupanqui & \quad\textbar\quad & \textbf{LU:} 819/18
+  \end{tabular}
+\end{center}
+\vspace{4pt}
+\hrule
+\vspace{10pt}
+
+% ============================================================
+\section*{Ejercicio 2}
+
+\subsection*{($\Rightarrow$)}
+Como $f$ es uniformemente continua, dado $\varepsilon > 0$, existe $\delta > 0$ tal que:
+\[
+  d(x,y) < \delta \implies d(f(x), f(y)) < \varepsilon \qquad \text{(I)}.
+\]
+Sean $\{x_n\}_n$ y $\{z_n\}_n$ tales que $\lim_{n\to\infty} d(x_n, z_n) = 0$.
+
+Tomando $\varepsilon' = \delta > 0$, existe $n_0$ tal que $d(x_n, z_n) < \delta$ si $n \ge n_0$. Por (I):
+\[
+  d(x_n, z_n) < \delta \implies d\bigl(f(x_n), f(z_n)\bigr) < \varepsilon, \qquad \text{si } n \ge n_0.
+\]
+Como esto vale para cualquier $\varepsilon > 0$ dado, resulta $d\bigl(f(x_n), f(z_n)\bigr) \xrightarrow[n\to\infty]{} 0$.
+
+\subsection*{($\Leftarrow$)}
+Probaremos por contradicción: asumimos que $f$ \emph{no} es uniformemente continua. Entonces:
+\[
+  \exists \varepsilon_0 > 0,\ \forall \delta > 0,\ \exists x, y \text{ tales que } d(x,y) < \delta \;\land\; d\bigl(f(x), f(y)\bigr) \ge \varepsilon_0.
+\]
+Tomando $\delta = 1/n$, existen $x_n, y_n$ para cada $n$ tales que:
+\[
+  d(x_n, y_n) < \frac{1}{n} \;\land\; d\bigl(f(x_n), f(y_n)\bigr) \ge \varepsilon_0 \qquad \text{(II)}.
+\]
+Así obtenemos dos sucesiones $\{x_n\}_n$ y $\{y_n\}_n$ con $\lim_{n\to\infty} d(x_n, y_n) = 0$. Por hipótesis, esto implica:
+\[
+  \lim_{n\to\infty} d\bigl(f(x_n), f(y_n)\bigr) = 0.
+\]
+Tomando $\varepsilon = \varepsilon_0 > 0$, existe $n_0$ tal que $d\bigl(f(x_n), f(y_n)\bigr) < \varepsilon_0$ si $n \ge n_0$. En particular, para $n = n_0$:
+\[
+  d\bigl(f(x_{n_0}), f(y_{n_0})\bigr) < \varepsilon_0,
+\]
+pero por (II) esto es un \textbf{absurdo}. Por lo tanto, $f$ es uniformemente continua. $\square$
+
+% ============================================================
+\section*{Ejercicio 1}
+
+\subsection*{a) Clausura de una unión localmente finita}
+
+\textbf{Inclusión ($\supseteq$):} Si $x \in \bigcup_{A\in\Lambda} \overline{A}$, entonces $\exists A_j \in \Lambda$ tal que $x \in \overline{A_j}$. Esto implica:
+\[
+  \forall r > 0,\quad B(x,r) \cap A_j \neq \emptyset.
+\]
+Como $A_j \subset \bigcup_{A\in\Lambda} A$, se cumple para todo $r > 0$:
+\[
+  \emptyset \neq B(x,r) \cap A_j \subset B(x,r) \cap \bigcup_{A\in\Lambda} A
+  \implies B(x,r) \cap \bigcup_{A\in\Lambda} A \neq \emptyset.
+\]
+Por lo tanto, $x \in \overline{\bigcup_{A\in\Lambda} A}$.
+
+\textbf{Inclusión ($\subseteq$):} Si $x \in \overline{\bigcup_{A\in\Lambda} A}$, entonces:
+\[
+  \forall r > 0,\quad B(x,r) \cap \bigcup_{A\in\Lambda} A \neq \emptyset \qquad \text{(I)}.
+\]
+Como $x \in X$, existe un abierto $U$ con $x \in U$ que interseca solo a finitos elementos de $\Lambda$:
+\begin{itemize}
+  \item $\exists r_2 > 0$ tal que $B(x, r_2) \subset U$.
+  \item $U \cap A_1 \neq \emptyset, \dots, U \cap A_k \neq \emptyset$ (finitos), o sea $U \cap A_\ell = \emptyset$ para $A_\ell \in \Lambda$ con $\ell \notin [1,k]$.
+\end{itemize}
+Como $B(x, r_2) \cap A_\ell \subset U \cap A_\ell = \emptyset$, resulta $B(x, r_2) \cap A_\ell = \emptyset$. Por lo tanto:
+\[
+  \nexists y \text{ tal que } y \in B(x, r_2) \land y \in A_\ell
+  \implies \nexists y \text{ tal que } d(x,y) < r_2 \land y \in A_\ell.
+\]
+Como $d(x, A_\ell) = \inf\{d(x,z) : z \in A_\ell\}$, se deduce que:
+\[
+  d(x, A_\ell) \ge r_2 \qquad \text{para } A_\ell \in \Lambda,\ \ell \notin [1,k].
+\]
+Sea:
+\[
+  d = \min\{r_2,\, d(x, A_1),\, d(x, A_2),\, \dots,\, d(x, A_k)\}.
+\]
+El mínimo existe porque son finitos elementos.
+\begin{itemize}
+  \item Si $d > 0$, tomando $\varepsilon = d/2$ en (I), se tiene $B(x, d/2) \cap \bigcup_{A\in\Lambda} A \neq \emptyset$; es decir, $\exists y \in B(x, d/2)$ con $y \in A_j$ para algún $j \in \Lambda$. Entonces:
+  \[
+    0 < d \le d(x, A_j) = \inf\{d(z,x) : z \in A_j\} \le d(y,x) < \frac{d}{2},
+  \]
+  lo cual es un \textbf{absurdo}.
+\end{itemize}
+Por lo tanto, $d = 0$, de donde $\exists A_i$ tal que $d(x, A_i) = 0$. Esto equivale a $x \in \overline{A_i} \implies x \in \bigcup_{A\in\Lambda} \overline{A}$. $\square$
+
+\subsection*{b) Continuidad por pegado en un cubrimiento cerrado localmente finito}
+
+Sea $L \in X$ un punto arbitrario. Existe un abierto $U$ con $L \in U$ que interseca solo a finitos elementos de $\Lambda$:
+\begin{itemize}
+  \item $\exists r_2 > 0$ tal que $B(L, r_2) \subset U$.
+  \item $U \cap A_1 \neq \emptyset, \dots, U \cap A_k \neq \emptyset$ (finitos), o sea $U \cap A_\ell = \emptyset$ para $A_\ell \in \Lambda$ con $\ell \notin [1,k]$ \hfill $(\ast)$.
+\end{itemize}
+
+Usando el criterio anterior, si $d > 0$ entonces $B(L, d/2) \cap \bigcup_{A\in\Lambda} A = \emptyset$ (si hubiese $y \in B(L, d/2) \cap A_i$, entonces $d \le d(L, A_i) \le d(L,y) < d/2$, absurdo). Por lo tanto, $d = 0$, así que existe algún $A_i$ con $d(L, A_i) = 0$, es decir $L \in \overline{A_i} = A_i$ (porque los $A_i$ son cerrados).
+
+Puede suceder que $L \in A_i$ para varios $i \in [1,k]$. Tomemos estos (que son finitos), renumerándolos como $A_1, \dots, A_\ell$ con $\ell \le k$. Para los restantes $A_i$ con $\ell+1 \le i \le k$, se cumple $0 < d(L, A_i)$.
+
+Sea $T = \min\{d(L, A_i) : \ell+1 \le i \le k\}$ (existe el mínimo por ser finitos).
+
+\textbf{Proposición:} $B(L, T/2) \cap A_i = \emptyset$ para todo $\ell+1 \le i \le k$.
+
+\emph{Demostración.} Si $y \in B(L, T/2) \cap A_i$, entonces $d(L,y) < T/2$ y $y \in A_i$, luego:
+\[
+  0 < T \le d(L, A_i) = \inf\{d(L,z) : z \in A_i\} \le d(L,y) < \frac{T}{2},
+\]
+lo cual es un \textbf{absurdo}.
+
+Ahora, dado $\varepsilon > 0$:
+\begin{itemize}
+  \item Para cada $i \in [1,\ell]$, como $L \in A_i$ y $f|_{A_i}$ es continua en $L$, existe $\delta_i > 0$ tal que:
+  \[
+    f|_{A_i}\bigl(B(L, \delta_i)\bigr) \subset B\bigl(f|_{A_i}(L), \varepsilon\bigr).
+  \]
+  \item Tomamos $\delta = \min\{\delta_1, \dots, \delta_\ell, T/2, r_2\}$.
+  \item Por $(\ast)$, como $A_i \cap U = \emptyset$ para $i \notin [1,k]$:
+  \begin{enumerate}
+    \item $B(L, r_2) \cap A_i \subset U \cap A_i = \emptyset$ ($i \notin [1,k]$) $\implies B(L, \delta) \cap A_i = \emptyset$, $i \notin [1,k]$.
+    \item $B(L, \delta) \subset B(L, T/2) \implies B(L, \delta) \cap A_i \subset B(L, T/2) \cap A_i = \emptyset$, $i \in [\ell+1, k]$.
+  \end{enumerate}
+  Juntando (1) y (2):
+  \[
+    \boxed{B(L, \delta) \cap A_i = \emptyset, \qquad i \notin [1, \ell].}
+  \]
+  \item Para cada $i \in [1,\ell]$, como $L \in A_i$ y $B(L, \delta) \cap A_i \subset A_i$:
+  \[
+    f|_{A_i}\bigl(B(L, \delta) \cap A_i\bigr) \subset f|_{A_i}\bigl(B(L, \delta_i)\bigr) \subset B\bigl(f|_{A_i}(L), \varepsilon\bigr)
+    \implies f\bigl(B(L, \delta) \cap A_i\bigr) \subset B\bigl(f(L), \varepsilon\bigr).
+  \]
+\end{itemize}
+
+Como $B(L, \delta) \cap A_i = \emptyset$ para $i \notin [1,\ell]$ y $B(L, \delta) \subset X = \bigcup_{A\in\Lambda} A$, se tiene:
+\[
+  B(L, \delta) \subset \bigcup_{i\in[1,\ell]} A_i \;\cup\; \bigcup_{j\notin[1,\ell]} A_j
+  \implies \boxed{B(L, \delta) \subset \bigcup_{i\in[1,\ell]} A_i}.
+\]
+
+Queremos ver que $f(B(L, \delta)) \subset B(f(L), \varepsilon)$. Sea $x \in B(L, \delta)$: entonces $x \in \bigcup_{i\in[1,\ell]} A_i$, de modo que $x \in A_i$ para algún $i \in [1,\ell]$. Así $x \in B(L, \delta) \cap A_i$, y por lo anterior:
+\[
+  f(x) \in f\bigl(B(L, \delta) \cap A_i\bigr) \subset B\bigl(f(L), \varepsilon\bigr).
+\]
+Por lo tanto, $f\bigl(B(L, \delta)\bigr) \subset B\bigl(f(L), \varepsilon\bigr)$. Así, $f$ es continua en $L$; y como $L \in X$ se tomó arbitrario, $f$ es continua en $X$. $\square$
+
+\end{document}

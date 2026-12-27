@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=20mm]{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+
+\definecolor{primary}{RGB}{24,74,122}
+\definecolor{checkgreen}{RGB}{32,120,60}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  urlcolor=primary,
+  pdftitle={Cálculo Avanzado - Entrega I - Gianpier Yupanqui}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Cálculo Avanzado — Ejercicios para Entregar I}
+\rhead{\small Gianpier Yupanqui (LU: 819/18)}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\ok}{\textcolor{checkgreen}{\,\checkmark}}
+\newcommand{\tg}{\operatorname{tg}}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries\color{primary} Cálculo Avanzado}\\[4pt]
+  {\large Ejercicios para Entregar I --- Transcripción en LaTeX}\\[6pt]
+  \begin{tabular}{ccc}
+    \textbf{Alumno:} Gianpier Yupanqui & \quad\textbar\quad & \textbf{LU:} 819/18
+  \end{tabular}
+\end{center}
+\vspace{4pt}
+\hrule
+\vspace{10pt}
+
+% ============================================================
+\section*{Ejercicio 22) ii)}
+
+\textbf{Lema:} $\#(0,1) = \#\mathbb{R}$.
+
+\emph{Solución.} Consideramos las funciones:
+\begin{itemize}
+  \item $f : (0,1) \to (-\pi/2, \pi/2)$, definida por $x \mapsto \pi\!\left(x - \dfrac{1}{2}\right)$ \quad ($f$ es biyectiva por definición).
+  \item $g : (-\pi/2, \pi/2) \to \mathbb{R}$, definida por $x \mapsto \tg(x)$ \quad ($g$ es biyectiva por definición).
+\end{itemize}
+Tenemos $(0,1) \sim (-\pi/2, \pi/2) \sim \mathbb{R}$. Por transitividad, $(0,1) \sim \mathbb{R} \implies \#(0,1) = \#\mathbb{R}$.
+
+\textbf{Proposición:} Sea $X$ infinito y $X'$ numerable. Entonces $X \cup X' \sim X$.
+
+Si $X = (0,1)$ y $X' = \{0,1\}$, entonces $X \cup X' \sim X \implies [0,1] \sim (0,1)$ \ok.
+
+Veamos que $[0,1] \sim [a,b]$ para todo $a < b$. Sea:
+\[
+  f : [0,1] \to [a,b], \qquad x \mapsto (b-a)x + a.
+\]
+Por cómo está definido, $f$ es biyectiva. Entonces $[0,1] \sim [a,b]$, pero $[0,1] \sim (0,1) \sim \mathbb{R}$. Por transitividad, $[a,b] \sim \mathbb{R} \implies \#[a,b] = c$.
+
+% ============================================================
+\section*{Ejercicio 22) iii)}
+
+Sea $\mathcal{M}$ una familia de intervalos disjuntos en $\mathbb{R}$ (con $I \subset \mathbb{R}$). Sea $I \in \mathcal{M}$; entonces $I \cap \mathbb{Q} \neq \emptyset$, porque al trabajar en $\mathbb{R}$, existe $q \in \mathbb{Q}$ tal que $q \in I$.
+
+Como $\mathbb{N} \sim \mathbb{Q}$, existe una biyección $\phi : \mathbb{N} \to \mathbb{Q}$. Defino $g : \mathcal{M} \to \mathbb{N}$ de la siguiente forma:
+\[
+  g(I) = \min\{i \in \mathbb{N} : \phi(i) \in I\}.
+\]
+Veamos que está bien definida: si $I \in \mathcal{M}$, entonces $\exists q \in \mathbb{Q}$ tal que $q \in I$ (pueden existir muchos $q$). Además, como $\phi$ es biyectiva, $\exists i \in \mathbb{N}$ tal que $\phi(i) = q$. Así, el conjunto $\{i \in \mathbb{N} : \phi(i) \in I\}$ es un subconjunto no vacío de $\mathbb{N}$, y como los naturales están acotados inferiormente, todo subconjunto no vacío de $\mathbb{N}$ tiene mínimo.
+
+\textbf{Probaremos que $g$ es inyectiva:} si $I, J \in \mathcal{M}$ son tales que $g(I) = g(J)$, entonces $g(I) = g(J) = i \in \mathbb{N}$, de donde:
+\[
+  \phi(i) \in I \;\land\; \phi(i) \in J
+  \implies q \in I \;\land\; q \in J \quad \text{para } q = \phi(i) \in \mathbb{Q}.
+\]
+Pero si $I$ y $J$ son distintos y disjuntos, no existe $q$ tal que $q \in I \land q \in J$ (contradicción). Por lo tanto, $g$ es inyectiva.
+
+Entonces $\#\mathcal{M} \le \#\mathbb{N} = \aleph_0$. Luego $\mathcal{M}$ es contable.
+
+% ============================================================
+\section*{Ejercicio 21) i) y ii)}
+
+\subsection*{Parte i)}
+Hallamos el cardinal de:
+\[
+  M = \{(a_n) : a_n \in \mathbb{N} \text{ para todo } n \in \mathbb{N}\}.
+\]
+Cada sucesión corresponde a una función $f : \mathbb{N} \to \mathbb{N}$ ($1 \mapsto a_1,\; 2 \mapsto a_2,\; 3 \mapsto a_3,\; \dots$), donde cada $a_i$ puede ser cualquier natural.
+
+Luego $\#M$ es la cantidad de funciones de $\mathbb{N}$ hacia $\mathbb{N}$, es decir:
+\[
+  \#M = (\#\mathbb{N})^{\#\mathbb{N}} = \aleph_0^{\aleph_0} \ge 2^{\aleph_0} = c \qquad (\text{pues } \aleph_0 \ge 2).
+\]
+Además, como $\aleph_0 \le 2^{\aleph_0}$, elevando a la $\aleph_0$:
+\[
+  \aleph_0^{\aleph_0} \le \bigl(2^{\aleph_0}\bigr)^{\aleph_0} = 2^{\aleph_0 \cdot \aleph_0} = 2^{\aleph_0} = c.
+\]
+Como $c \le \aleph_0^{\aleph_0} \le c$, por el teorema de Cantor–Bernstein resulta $\aleph_0^{\aleph_0} = c$. Luego $\boxed{\#M = c}$.
+
+\subsection*{Parte ii)}
+Sea:
+\[
+  L = \{(a_n) \subset \mathbb{N} : a_n \le a_{n+1} \text{ para todo } n \in \mathbb{N}\}.
+\]
+Definiré una función biyectiva $f : M \to L$. Para $a = (a_n)_n \in M$, sea $f(a) = b = (b_n)_n \in L$ dada por:
+\begin{align*}
+  b_1 &= a_1, \\
+  b_2 &= a_1 + a_2 - 1, \\
+  b_3 &= a_1 + a_2 + a_3 - 2, \\
+      &\;\;\vdots \\
+  b_k &= a_1 + \dots + a_k - (k-1).
+\end{align*}
+Notamos que $(b_n)_n$ es creciente, pues:
+\[
+  b_{k+1} - b_k = \underbrace{a_{k+1} - 1}_{\ge 0} \implies b_{k+1} \ge b_k.
+\]
+
+\textbf{Inyectividad:} si $f(a) = f(c)$ para $a, c \in M$, entonces:
+\begin{align*}
+  a_1 &= c_1, \\
+  a_1 + a_2 - 1 &= c_1 + c_2 - 1 \implies \boxed{a_2 = c_2}, \\
+  a_1 + a_2 + a_3 - 2 &= c_1 + c_2 + c_3 - 2 \implies \boxed{a_3 = c_3}.
+\end{align*}
+Recursivamente $a_i = c_i$ para todo $i \in \mathbb{N}$, por lo que $a = c$ y $f$ es inyectiva.
+
+\textbf{Suryectividad:} sea $b = (b_n)_n \in L$, es decir $b_k \le b_{k+1}$. Queremos ver que $\exists a \in M$ tal que $f(a) = b$. Definiendo $a_1 = b_1$ y $a_{j+1} = b_{j+1} - b_j + 1$, se cumple $f(a) = b$ y además:
+\[
+  a_{j+1} = \underbrace{b_{j+1} - b_j}_{\ge 0} + 1 \ge 1 \quad \forall j \ok
+\]
+por lo que $a \in M$ y $f$ es suryectiva.
+
+Luego $f$ es biyectiva, entonces $M \sim L \implies \#M = \#L$. Por 21) i), $\#M = c \implies \#L = c$.
+
+% ============================================================
+\section*{Ejercicio 21) v)}
+
+Sea $B = \{(q_n) \subset \mathbb{Q} : (q_n) \text{ es periódica}\}$. Definimos $B_k$ como el conjunto de las sucesiones de período de tamaño $k$:
+\[
+  B_k = \{(q_1, q_2, \dots, q_k, q_1, q_2, \dots, q_k, \dots)\}.
+\]
+Cada elemento de $B_k$ corresponde a una función $f : \mathbb{I}_k \to \mathbb{Q}$ ($1 \mapsto q_1,\; 2 \mapsto q_2,\; \dots,\; k \mapsto q_k$), donde cada $q_i$ puede ser cualquier racional. Luego:
+\[
+  \#B_k = (\#\mathbb{Q})^{\#\mathbb{I}_k} = \aleph_0^k = \aleph_0,
+\]
+o sea, $B_k$ es numerable. Además:
+\[
+  B = \bigcup_{k \in \mathbb{N}} B_k.
+\]
+Como la unión numerable de conjuntos numerables es numerable, $\therefore \#B = \aleph_0$.
+
+% ============================================================
+\section*{Ejercicio 22) vi)}
+
+Sea $L$ el conjunto de sucesiones con valores en $\mathbb{I}_m = \{1, 2, \dots, m\}$. Cada elemento corresponde a una función $f : \mathbb{N} \to \mathbb{I}_m$ ($1 \mapsto a_1,\; 2 \mapsto a_2,\; \dots$), donde cada $a_i$ puede tomar cualquier valor en $\mathbb{I}_m$.
+
+Luego $\#L = (\#\mathbb{I}_m)^{\#\mathbb{N}}$:
+\begin{itemize}
+  \item Si $m = 1 \implies L = \{(1, 1, 1, \dots)\} \implies \#L = 1$.
+  \item Si $m \ge 2 \implies 2 \le \#\mathbb{I}_m \implies 2^{\aleph_0} \le (\#\mathbb{I}_m)^{\aleph_0}$. Además, como $\#\mathbb{I}_m \le \#\mathbb{N}$, se tiene $(\#\mathbb{I}_m)^{\aleph_0} \le \aleph_0^{\aleph_0}$.
+\end{itemize}
+Por lo tanto:
+\[
+  c = 2^{\aleph_0} \le (\#\mathbb{I}_m)^{\aleph_0} \le \aleph_0^{\aleph_0} = c \implies \#L = c.
+\]
+
+\end{document}
